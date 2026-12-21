@@ -60,3 +60,6 @@ Sol üstteki menüden tüm işlemlere ulaşılır.
 2. `HayvanBarinagi/veritabani.properties.ornek` dosyasını `veritabani.properties` adıyla kopyalayın ve kendi MySQL kullanıcı adınızı ve şifrenizi yazın.
 3. Eclipse'te `HayvanBarinagi` projesini açın. `lib/mysql-connector-j-26.10.0.jar` dosyası Build Path'te olmalı.
 4. `barinak.WebSunucu` sınıfını çalıştırın (Run As → Java Application). Tarayıcıda http://localhost:8080 kendiliğinden açılır.
+## Hazırlayanlar
+Menşure Duygu
+Ömer Salih Demir
