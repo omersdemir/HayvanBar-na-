@@ -1,0 +1,12 @@
+# Veritabanı şifresi burada: ASLA yüklenmez
+HayvanBarinagi/veritabani.properties
+
+# Eclipse çalışma alanı ve derleme çıktıları
+.metadata/
+HayvanBarinagi/bin/
+*.class
+
+# Kişisel / geçici dosyalar
+WhatsApp Image*
+hayvanlar/
+CLAUDE.md

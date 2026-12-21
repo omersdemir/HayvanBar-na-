@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatiNest</title>
+<link rel="icon" href="resimler/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <button type="button" class="menu-dugmesi" id="menuAc" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="logo" href="#/" aria-label="PatiNest ana sayfa">
+    <img src="resimler/logo.svg" alt="" width="38" height="38"><span>PatiNest</span>
+  </a>
+  <span class="ust-baslik" id="ustBaslik"></span>
+  <nav class="ust-linkler" aria-label="Bilgi">
+    <a href="#/hakkimizda">Hakkımızda</a>
+    <a href="#/iletisim">İletişim</a>
+  </nav>
+  <span class="oturum" id="oturumAlani" hidden>
+    <span class="oturum-rozet" id="oturumKullanici"></span>
+  </span>
+</header>
+
+<!-- ================= AÇILIR MENÜ (sol üstteki üç çizgi) ================= -->
+<div class="cekmece-perde" id="menuPerde" hidden></div>
+<nav class="cekmece" id="menu" aria-label="Ana menü" aria-hidden="true">
+  <div class="cekmece-bas">
+    <a class="logo" href="#/"><img src="resimler/logo.svg" alt="" width="34" height="34"><span>PatiNest</span></a>
+    <button type="button" class="kapat-dugmesi" id="menuKapat" aria-label="Menüyü kapat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="menu-grup">
+    <a href="#/" data-yol="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</a>
+  </div>
+
+  <div class="menu-grup">
+    <span class="menu-grup-adi">Sahiplendirme</span>
+    <a href="#/sahiplen" data-yol="sahiplen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3 0-6 4-6 6.5S8 21 12 19c4 2 6 1 6-1.5S15 11 12 11z"/></svg>Sahiplen</a>
+    <a href="#/ilan-ver" data-yol="ilan-ver">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3M12 11v5M9.5 13.5h5"/></svg>Hayvanımı sahiplendir</a>
+    <a href="#/ziyaret" data-yol="ziyaret">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Ziyaret et</a>
+    <a href="#/iade" data-yol="iade">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İade et</a>
+  </div>
+
+  <div class="menu-grup">
+    <span class="menu-grup-adi">Personel</span>
+    <a href="#/yonetim/hayvanlar" data-yol="yonetim" class="personel-girisi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="yonetimLinkYazisi">Barınak yönetimi</span></a>
+    <div class="menu-alt" id="yonetimAltMenu" hidden>
+      <a href="#/yonetim/hayvanlar" data-sekme-link="hayvanlar">Hayvanlar</a>
+      <a href="#/yonetim/istekler" data-sekme-link="istekler">İstekler <span class="menu-sayac" id="menuIstekSayaci" hidden></span></a>
+      <a href="#/yonetim/bakim" data-sekme-link="bakim">Periyodik bakım <span class="menu-sayac" id="menuBakimSayaci" hidden></span></a>
+      <a href="#/yonetim/kisirlastirma" data-sekme-link="kisirlastirma">Kısırlaştırma</a>
+      <a href="#/yonetim/ziyaretler" data-sekme-link="ziyaretler">Ziyaretler</a>
+      <a href="#/yonetim/asilar" data-sekme-link="asilar">Aşılar</a>
+      <a href="#/yonetim/mama" data-sekme-link="mama">Mama</a>
+      <a href="#/yonetim/yerlestirme" data-sekme-link="yerlestirme">Yerleştirme</a>
+      <a href="#/yonetim/yazdirma" data-sekme-link="yazdirma">Yazdırma</a>
+      <button type="button" class="metin-dugme cikis" id="cikisYap">Çıkış yap</button>
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ================= ANA SAYFA ================= -->
+<section id="anasayfa" class="gorunum">
+  <div class="kahraman">
+    <div class="kahraman-metin">
+      <span class="ust-etiket"><span class="nokta"></span><span id="vitrinKisa">PatiNest Hayvan Barınağı</span></span>
+      <h1>Yeni dostun seni bekliyor.</h1>
+      <p>PatiNest'te kedi, köpek, kuş, tavşan, hamster ve kaplumbağalar yeni ailelerini bekliyor. Birkaç soruyu yanıtla, yaşamına en uygun olanları birlikte bulalım.</p>
+    </div>
+    <figure class="mahalle" aria-label="Barınaktaki hayvan türleri">
+      <div class="sokak" id="sokak"></div>
+      <figcaption id="vitrinYazisi">&nbsp;</figcaption>
+    </figure>
+  </div>
+
+  <section class="bolum hakkimizda" id="hakkimizda" aria-labelledby="hakkimizdaBaslik">
+    <div class="bolum-ic iki-kolon">
+      <div>
+        <h2 id="hakkimizdaBaslik">Hakkımızda</h2>
+        <p>PatiNest, sokakta bulunan, terk edilen ya da sahibinin artık bakamadığı hayvanlara geçici yuva olan küçük bir barınaktır. Kedi ve köpeklerin yanında kuş, tavşan, hamster ve kaplumbağaları da ağırlıyoruz.</p>
+        <p>Her hayvan çiplenmiş, aşıları yapılmış ve sağlık kontrolünden geçmiş olarak yeni ailesine gider. Eşleştirmede yaşam tarzınıza bakıyoruz: boş vaktiniz, eviniz, çocuklarınız ve evdeki diğer hayvanlar. Sistem öneri yapar, son kararı her zaman siz verirsiniz.</p>
+        <p class="sayac" id="sahiplendirmeSayaci"></p>
+      </div>
+      <div>
+        <h3>Sahiplendirme nasıl işler?</h3>
+        <ol class="surec">
+          <li><b>Formu doldurun.</b> Eviniz, boş vaktiniz ve tercihleriniz hakkında kısa sorular.</li>
+          <li><b>Önerilere bakın.</b> Barınaktaki hayvanlar ve bağımsız ilanlar size uygunluk puanına göre sıralanır.</li>
+          <li><b>Dostunuzu seçin.</b> Belgenizi yazdırın. Uyum sorunu olursa 14 gün içinde çip numarasıyla iade edebilirsiniz.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum iletisim" id="iletisim" aria-labelledby="iletisimBaslik">
+    <div class="bolum-ic">
+      <h2 id="iletisimBaslik">İletişim</h2>
+      <p class="giris-yazisi">Ziyaret etmek, gönüllü olmak ya da bir hayvan hakkında soru sormak için bize ulaşın.</p>
+      <div class="iletisim-izgara">
+        <a class="iletisim-karti" href="tel:+905446089744">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span class="etiket-yazi">Telefon</span>
+          <span class="deger">0544 608 97 44</span>
+        </a>
+        <div class="iletisim-karti">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm1 2.4V17h16V7.4l-8 5.3z M5.2 7 12 11.5 18.8 7z"/></svg>
+          <span class="etiket-yazi">E-posta</span>
+          <span class="deger eposta-listesi">
+            <a href="mailto:omersdemir031@gmail.com">omersdemir031<wbr>@gmail.com</a>
+            <a href="mailto:duygumensure7@gmail.com">duygumensure7<wbr>@gmail.com</a>
+          </span>
+        </div>
+        <div class="iletisim-karti">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+          <span class="etiket-yazi">Adres</span>
+          <span class="deger">Kültür Mahallesi, Pati Sokak No: 12<br>Merkez / Bolu</span>
+        </div>
+        <div class="iletisim-karti">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></svg>
+          <span class="etiket-yazi">Ziyaret saatleri</span>
+          <span class="deger">Salı – Pazar<br>10:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="alt">
+    <img src="resimler/logo.svg" alt="" width="28" height="28">
+    <span>PatiNest Hayvan Barınağı, 2026</span>
+  </footer>
+</section>
+
+<!-- ================= PERSONEL GİRİŞİ ================= -->
+<section id="giris" class="gorunum" hidden>
+  <form id="girisFormu" class="giris-kart" novalidate>
+    <img src="resimler/logo.svg" alt="" width="64" height="64">
+    <h1>Personel girişi</h1>
+    <p class="soluk">Barınak yönetimine yalnızca PatiNest çalışanları girebilir.</p>
+    <label>Kullanıcı adı<input name="kullaniciAdi" autocomplete="username" required></label>
+    <label>Şifre<input name="sifre" type="password" autocomplete="current-password" required></label>
+    <p class="form-hata" id="girisHata" role="alert" hidden></p>
+    <button class="dugme birincil buyuk" type="submit">Giriş yap</button>
+    <a href="#/" class="geri-link">Ana sayfaya dön</a>
+  </form>
+</section>
+
+<!-- ================= SAHİPLENME ================= -->
+<section id="sahiplen" class="gorunum" hidden>
+  <ol class="adimlar">
+    <li data-adim="1">Bilgileriniz</li>
+    <li data-adim="2">Hayvan seçimi</li>
+    <li data-adim="3">Tamamlandı</li>
+  </ol>
+
+  <!-- Adım 1: form -->
+  <form id="basvuruFormu" class="kart form-kart adim-icerik" data-adim="1" novalidate>
+    <h1>Başvuru formu</h1>
+    <p class="soluk">Yanıtlarınız size en uygun hayvanları önermek için kullanılır.</p>
+
+    <fieldset>
+      <legend>Kişisel bilgiler</legend>
+      <div class="izgara uc">
+        <label>Ad<input name="ad" required maxlength="50" autocomplete="given-name"></label>
+        <label>Soyad<input name="soyad" required maxlength="50" autocomplete="family-name"></label>
+        <label>Yaş<input name="yas" type="number" min="18" max="120" required inputmode="numeric"></label>
+        <label>Telefon<input name="telefon" required maxlength="15" placeholder="05xx xxx xx xx" inputmode="tel" autocomplete="tel"></label>
+        <label class="genis">Adres<textarea name="adres" required maxlength="255" rows="2" autocomplete="street-address" placeholder="Mahalle, sokak, no, ilçe / il"></textarea></label>
+      </div>
+      <div class="alt-grup">
+        <span class="grup-adi">Cinsiyet</span>
+        <div class="secenekler">
+          <label class="secenek"><input type="radio" name="cinsiyet" value="KADIN"> Kadın</label>
+          <label class="secenek"><input type="radio" name="cinsiyet" value="ERKEK"> Erkek</label>
+          <label class="secenek"><input type="radio" name="cinsiyet" value="BELIRTILMEDI"> Belirtmek istemiyorum</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Eviniz ve günlük yaşamınız</legend>
+      <div class="alt-grup">
+        <span class="grup-adi">Yaşam alanı</span>
+        <div class="secenekler">
+          <label class="secenek"><input type="radio" name="yasamAlani" value="BAHCELI_EV"> Bahçeli ev</label>
+          <label class="secenek"><input type="radio" name="yasamAlani" value="GENIS_DAIRE"> Geniş daire</label>
+          <label class="secenek"><input type="radio" name="yasamAlani" value="KUCUK_DAIRE"> Küçük apartman dairesi</label>
+          <label class="secenek"><input type="radio" name="yasamAlani" value="OGRENCI_EVI"> Öğrenci evi</label>
+        </div>
+      </div>
+      <div class="alt-grup">
+        <span class="grup-adi">Günlük ayırabileceğiniz süre</span>
+        <div class="secenekler">
+          <label class="secenek"><input type="radio" name="bosVakit" value="AZ"> 1 saatten az</label>
+          <label class="secenek"><input type="radio" name="bosVakit" value="ORTA"> 1–3 saat</label>
+          <label class="secenek"><input type="radio" name="bosVakit" value="COK"> 3 saatten fazla</label>
+        </div>
+      </div>
+      <div class="alt-grup">
+        <span class="grup-adi">Evdeki diğer bireyler <span class="soluk">(birden çok seçebilirsiniz)</span></span>
+        <div class="secenekler" id="bireyler">
+          <label class="secenek"><input type="checkbox" name="cocukVar"> Küçük çocuk var</label>
+          <label class="secenek"><input type="checkbox" name="evdeBaskaHayvan"> Başka evcil hayvan var</label>
+          <label class="secenek"><input type="checkbox" name="yalnizYasiyor"> Yalnız yaşıyor</label>
+        </div>
+      </div>
+      <div class="izgara uc alt-grup">
+        <label>Evde kaç kişi yaşıyor?<input name="evdekiKisiSayisi" type="number" min="1" max="30" value="1" required></label>
+      </div>
+      <div class="alt-grup">
+        <span class="grup-adi">Tecrübe</span>
+        <div class="secenekler">
+          <label class="secenek"><input type="radio" name="tecrube" value="ILK_KEZ"> İlk kez sahiplenecek</label>
+          <label class="secenek"><input type="radio" name="tecrube" value="TECRUBELI"> Tecrübeli</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Alerjiniz veya rahatsızlığınız olan türler</legend>
+      <div class="secenekler tur-secimi" data-grup="alerji" data-bos="Yok"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hangi türü sahiplenmek istersiniz?</legend>
+      <div class="secenekler tur-secimi" data-grup="istenenTurler" data-bos="Fark etmez"></div>
+    </fieldset>
+
+    <div class="form-alt">
+      <a class="dugme bos" href="#/">Vazgeç</a>
+      <button class="dugme birincil" type="submit">Uygun hayvanları göster</button>
+    </div>
+  </form>
+
+  <!-- Adım 2: liste -->
+  <div class="adim-icerik" data-adim="2" hidden>
+    <div class="liste-ust">
+      <div>
+        <h1>Size uygun dostlar</h1>
+        <p class="soluk">Her hayvan 100 puanla başlar; size uymayan özelliklere göre puanı düşer. Soluk görünenler önerilmez ama yine de seçebilirsiniz.</p>
+      </div>
+      <button class="dugme bos" id="formaDon" type="button">Bilgileri düzenle</button>
+    </div>
+    <div class="bolum-secici" id="kaynakFiltresi" role="group" aria-label="Kaynağa göre süz"></div>
+    <div class="filtre" id="turFiltresi" role="group" aria-label="Türe göre süz"></div>
+    <div id="oneriListesi"></div>
+  </div>
+
+  <!-- Adım 3: sonuç -->
+  <div class="adim-icerik kart sonuc-kart" data-adim="3" hidden>
+    <div id="sonucIcerik"></div>
+  </div>
+</section>
+
+<!-- ================= HAYVANIMI SAHİPLENDİR (teslim / bağımsız ilan) ================= -->
+<section id="ilanver" class="gorunum" hidden>
+  <div class="sayfa-bas">
+    <span class="ust-etiket"><span class="nokta"></span>Hayvanımı sahiplendir</span>
+    <h1>Dostunuza yeni bir yuva bulalım.</h1>
+    <p class="soluk">Hayvanınıza artık bakamıyorsanız iki yolunuz var. İsteğiniz önce personelimize gider; onaylanınca sizi bilgilendiririz.</p>
+  </div>
+
+  <form id="ilanFormu" class="kart form-kart" novalidate>
+    <fieldset class="yol-secimi">
+      <legend>Ne yapmak istersiniz?</legend>
+      <div class="yol-kartlari">
+        <label class="yol-karti">
+          <input type="radio" name="tip" value="TESLIM" checked>
+          <span class="yol-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span>
+          <b>Barınağa teslim et</b>
+          <span>Hayvanınız PatiNest'e gelir; bakımını, aşılarını ve yeni ailesini biz buluruz.</span>
+        </label>
+        <label class="yol-karti">
+          <input type="radio" name="tip" value="ILAN">
+          <span class="yol-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l6 4V5L7 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+          <b>Bağımsız ilan aç</b>
+          <span>Hayvanınız evinizde kalır. İlanınız sahiplenme listesinde ayrı görünür, biri sahiplenince kapanır.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sizin bilgileriniz</legend>
+      <div class="izgara uc">
+        <label>Ad<input name="sahipAd" required maxlength="50" autocomplete="given-name"></label>
+        <label>Soyad<input name="sahipSoyad" required maxlength="50" autocomplete="family-name"></label>
+        <label>Telefon<input name="sahipTelefon" required maxlength="15" placeholder="05xx xxx xx xx" inputmode="tel" autocomplete="tel"></label>
+        <label class="genis">Adres<textarea name="sahipAdres" required maxlength="255" rows="2" autocomplete="street-address" placeholder="Mahalle, sokak, no, ilçe / il"></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hayvanınızın bilgileri</legend>
+      <div class="izgara uc cip-alani">
+        <label>Çip numarası (varsa)<input name="cip" maxlength="15" inputmode="numeric" placeholder="792 1234 5678" autocomplete="off"></label>
+        <p class="soluk kucuk-yazi">11 haneli çip numarasını yazın. Hayvanınızın çipi yoksa boş bırakın; sistem yeni bir numara verir. İsteğinizin durumunu bu numarayla sorgularsınız.</p>
+      </div>
+      <div data-hayvan-alanlari></div>
+      <label class="tam-satir">Eklemek istedikleriniz<textarea name="aciklama" maxlength="500" rows="3" placeholder="Huyu, alışkanlıkları, neden yeni yuva aradığınız..."></textarea></label>
+    </fieldset>
+
+    <div class="form-alt">
+      <a class="dugme bos" href="#/">Vazgeç</a>
+      <button class="dugme birincil" type="submit">İsteği gönder</button>
+    </div>
+  </form>
+
+  <div class="kart sonuc-kart" id="ilanSonuc" hidden></div>
+
+  <form id="ilanDurumFormu" class="kart satir-form durum-sorgu" novalidate>
+    <div class="durum-sorgu-metin">
+      <h2>İsteğimin durumu</h2>
+      <p class="soluk">Daha önce istek gönderdiyseniz hayvanınızın çip numarası ve telefonunuzla durumuna bakabilirsiniz.</p>
+    </div>
+    <label>Çip numarası<input name="cip" required maxlength="15" inputmode="numeric" placeholder="792 1234 5678" autocomplete="off"></label>
+    <label>Telefon<input name="telefon" required maxlength="15" inputmode="tel"></label>
+    <button class="dugme koyu" type="submit">Sorgula</button>
+    <p class="durum-cevap" id="ilanDurumCevap" hidden></p>
+  </form>
+</section>
+
+<!-- ================= ZİYARET ET ================= -->
+<section id="ziyaret" class="gorunum" hidden>
+  <div class="sayfa-bas">
+    <span class="ust-etiket"><span class="nokta"></span>Ziyaret et</span>
+    <h1>Tanışmaya gelin.</h1>
+    <p class="soluk">Salı–Pazar 10:00–18:00 arası, en fazla 14 gün sonrasına randevu alabilirsiniz. Hayvanlarımızın huzuru için bir hafta içinde çok ziyaret alan dostlarımızın stresi yükselir; stresi 75'i geçen dostlarımız geçici olarak ziyarete kapanır.</p>
+  </div>
+  <div class="filtre" id="ziyaretFiltresi" role="group" aria-label="Türe göre süz"></div>
+  <div class="hayvan-izgara" id="ziyaretListesi"></div>
+</section>
+
+<!-- ================= İADE ET ================= -->
+<section id="iade" class="gorunum" hidden>
+  <div class="sayfa-bas">
+    <span class="ust-etiket"><span class="nokta"></span>İade et</span>
+    <h1>Uyum olmadıysa sorun değil.</h1>
+    <p class="soluk">Sahiplendirdiğiniz hayvanı sahiplenme tarihinden sonraki 14 gün içinde iade edebilirsiniz. Barınaktan aldığınız hayvan barınağa, bağımsız ilandan aldığınız hayvan eski sahibine döner.</p>
+  </div>
+  <div class="iade-izgara">
+    <form id="iadeFormu" class="kart form-kart" novalidate>
+      <label>Çip numarası
+        <input name="cip" required maxlength="15" inputmode="numeric" placeholder="792 1234 5678" autocomplete="off">
+      </label>
+      <p class="soluk kucuk-yazi">11 haneli çip numarası sahiplendirme belgenizde yazar.</p>
+      <button class="dugme koyu" type="submit">Sorgula</button>
+    </form>
+    <div id="iadeSonuc" class="kart iade-sonuc" hidden></div>
+  </div>
+</section>
+
+<!-- ================= YÖNETİM ================= -->
+<section id="yonetim" class="gorunum" hidden>
+  <div class="yonetim-bas">
+    <h1>Barınak yönetimi</h1>
+    <div class="ozet" id="ozet"></div>
+  </div>
+
+  <nav class="sekmeler" aria-label="Yönetim bölümleri">
+    <a href="#/yonetim/hayvanlar" data-sekme="hayvanlar">Hayvanlar</a>
+    <a href="#/yonetim/istekler" data-sekme="istekler">İstekler</a>
+    <a href="#/yonetim/bakim" data-sekme="bakim">Bakım</a>
+    <a href="#/yonetim/kisirlastirma" data-sekme="kisirlastirma">Kısırlaştırma</a>
+    <a href="#/yonetim/ziyaretler" data-sekme="ziyaretler">Ziyaretler</a>
+    <a href="#/yonetim/asilar" data-sekme="asilar">Aşılar</a>
+    <a href="#/yonetim/mama" data-sekme="mama">Mama</a>
+    <a href="#/yonetim/yerlestirme" data-sekme="yerlestirme">Yerleştirme</a>
+    <a href="#/yonetim/yazdirma" data-sekme="yazdirma">Yazdırma</a>
+  </nav>
+
+  <!-- Hayvanlar -->
+  <div class="sekme-icerik" data-sekme="hayvanlar" hidden>
+    <div class="arac-cubugu">
+      <input type="search" id="hayvanAra" placeholder="Ad, cins, tür veya çip numarasına göre ara" aria-label="Hayvan ara">
+      <button class="dugme birincil" id="yeniHayvan" type="button">Yeni hayvan ekle</button>
+    </div>
+    <div class="kart tablo-kart">
+      <table>
+        <thead><tr><th><span class="gizli">Resim</span></th><th>Ad ve çip</th><th>Tür ve cins</th><th>Yaş</th><th>Cinsiyet</th><th>Kilo</th><th>İlgi</th><th>Çocuk uyumu</th><th>Barınma yeri</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+        <tbody id="hayvanTablosu"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- İstekler (teslim ve bağımsız ilan) -->
+  <div class="sekme-icerik" data-sekme="istekler" hidden>
+    <p class="soluk aciklama">Hayvan sahiplerinden gelen istekler. Teslim onaylanınca hayvan uygun bir barınma yerine kaydedilir. İlan onaylanınca çip numarası verilir ve sahiplenme listesinde "Bağımsız ilan" olarak görünür; biri sahiplenince kendiliğinden kapanır.</p>
+    <div class="filtre" id="istekFiltresi" role="group" aria-label="İstekleri süz">
+      <button type="button" data-f="BEKLIYOR" class="secili">Onay bekleyenler</button>
+      <button type="button" data-f="YAYINDA">Yayındaki ilanlar</button>
+      <button type="button" data-f="hepsi">Tümü</button>
+    </div>
+    <div class="istek-listesi" id="istekListesi"></div>
+  </div>
+
+  <!-- Periyodik bakım -->
+  <div class="sekme-icerik" data-sekme="bakim" hidden>
+    <div class="bolum-ust">
+      <div>
+        <h2>Bakım bekleyenler</h2>
+        <p class="soluk">Süresi dolan bakımlar burada görünür. "Bakımı tamamla" sayacı sıfırlar ve bakımı geçmişe kaydeder. Hiç yapılmamış bakımın sayacı geliş tarihinden başlar.</p>
+      </div>
+    </div>
+    <div class="bakim-pano" id="bakimPanosu"></div>
+    <details class="kart acilir">
+      <summary>Bakım takvimi (tüm hayvanlar)</summary>
+      <div class="tablo-kart ic-tablo">
+        <table>
+          <thead><tr><th>Hayvan</th><th>Bakım</th><th>Sıklık</th><th>Son yapılma</th><th>Sonraki</th><th>Durum</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+          <tbody id="bakimTakvimi"></tbody>
+        </table>
+      </div>
+    </details>
+    <h2 class="alt-baslik">Bakım geçmişi</h2>
+    <div class="kart tablo-kart">
+      <table>
+        <thead><tr><th>Tarih</th><th>Hayvan</th><th>Bakım</th><th>Yapan</th></tr></thead>
+        <tbody id="bakimGecmisi"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Kısırlaştırma -->
+  <div class="sekme-icerik" data-sekme="kisirlastirma" hidden>
+    <div class="kart bilgi-karti">
+      <h2>Önerilen kısırlaştırma yaşları</h2>
+      <ul class="yas-listesi">
+        <li><b>Kedi</b> 5 ay</li>
+        <li><b>Küçük köpek</b> 6 ay</li>
+        <li><b>Normal köpek</b> 9 ay</li>
+        <li><b>Büyük köpek</b> 12 ay <small>(büyüme bitince, 9–15 ay)</small></li>
+        <li><b>Tavşan</b> erkek 4 ay, dişi 5 ay</li>
+        <li><b>Kuş, hamster, kaplumbağa</b> uygulanmaz <small>(ameliyat riski yüksek)</small></li>
+      </ul>
+    </div>
+    <div class="kart tablo-kart">
+      <table>
+        <thead><tr><th><span class="gizli">Resim</span></th><th>Hayvan</th><th>Bugünkü yaş</th><th>Önerilen yaş</th><th>Durum</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+        <tbody id="kisirTablosu"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ziyaretler -->
+  <div class="sekme-icerik" data-sekme="ziyaretler" hidden>
+    <div class="ziyaret-izgara">
+      <div>
+        <h2>Yaklaşan randevular</h2>
+        <div class="kart tablo-kart">
+          <table>
+            <thead><tr><th>Tarih</th><th>Hayvan</th><th>Ziyaretçi</th><th>Telefon</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+            <tbody id="randevuTablosu"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Stres durumu</h2>
+        <p class="soluk kucuk-yazi" id="stresAciklama"></p>
+        <div class="kart stres-listesi" id="stresListesi"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mama -->
+  <div class="sekme-icerik" data-sekme="mama" hidden>
+    <p class="soluk aciklama">Kalan gün, stoğun o türdeki hayvanların günlük toplam tüketimine bölünmesiyle bulunur. Stok kendiliğinden düşmez; yeni mama geldiğinde buradan ekleyin.</p>
+    <div class="mama-izgara" id="mamaKartlari"></div>
+  </div>
+
+  <!-- Aşılar -->
+  <div class="sekme-icerik" data-sekme="asilar" hidden>
+    <form id="asiFormu" class="kart form-kart satir-form" novalidate>
+      <label>Hayvan<select name="hayvanId" required></select></label>
+      <label>Aşı<select name="asiAdi" required></select></label>
+      <label>Yapılma tarihi<input name="yapilmaTarihi" type="date" required></label>
+      <label>Sonraki tarih<input name="sonrakiTarih" type="date"></label>
+      <button class="dugme birincil" type="submit">Aşıyı kaydet</button>
+      <p class="asi-ipucu soluk" id="asiIpucu"></p>
+    </form>
+    <div class="kart tablo-kart">
+      <table>
+        <thead><tr><th>Hayvan</th><th>Aşı</th><th>Yapılma</th><th>Sonraki</th><th>Durum</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+        <tbody id="asiTablosu"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Yerleştirme -->
+  <div class="sekme-icerik" data-sekme="yerlestirme" hidden>
+    <form id="yerFormu" class="kart form-kart satir-form" novalidate>
+      <label>Ad<input name="ad" required maxlength="50" placeholder="Örneğin Kuş Kafesi 3"></label>
+      <label>Tip<select name="alanTipi"></select></label>
+      <label>Boyut<select name="boyut"><option value="KUCUK">Küçük</option><option value="NORMAL" selected>Normal</option><option value="BUYUK">Büyük</option></select></label>
+      <label>Kapasite<input name="kapasite" type="number" min="1" max="50" required></label>
+      <button class="dugme birincil" type="submit">Barınma yeri ekle</button>
+    </form>
+    <div class="filtre" id="yerFiltresi" role="group" aria-label="Barınma yerlerini süz">
+      <button type="button" data-f="hepsi" class="secili">Hepsi</button>
+      <button type="button" data-f="bos">Boş yeri olanlar</button>
+      <button type="button" data-f="dolu">Dolu olanlar</button>
+    </div>
+    <div class="yer-izgara" id="yerKartlari"></div>
+  </div>
+
+  <!-- Yazdırma -->
+  <div class="sekme-icerik" data-sekme="yazdirma" hidden>
+    <div class="yazdirma-ust">
+      <div>
+        <h2>Hayvan listesi</h2>
+        <p class="soluk">Barınaktaki tüm hayvanları, çip numaralarını ve kaldıkları yerleri tek sayfada yazdırır.</p>
+      </div>
+      <button class="dugme birincil" id="listeYazdir" type="button">Hayvan listesini yazdır</button>
+    </div>
+    <h2>Sahiplendirme belgeleri</h2>
+    <div class="kart tablo-kart">
+      <table>
+        <thead><tr><th>No</th><th>Tarih</th><th>Hayvan</th><th>Sahiplenen</th><th>Telefon</th><th>İade durumu</th><th><span class="gizli">İşlemler</span></th></tr></thead>
+        <tbody id="sahiplendirmeTablosu"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Pencere (modal) ve bildirim alanı -->
+<div class="perde" id="perde" hidden>
+  <div class="pencere" role="dialog" aria-modal="true" aria-labelledby="pencereBaslik">
+    <h2 id="pencereBaslik"></h2>
+    <div id="pencereIcerik"></div>
+    <div class="pencere-alt" id="pencereAlt"></div>
+  </div>
+</div>
+<div id="bildirimler" aria-live="polite"></div>
+
+<!-- Hayvan bilgileri: personel formunda ve "Hayvanımı sahiplendir" formunda ortak kullanılır -->
+<template id="hayvanAlanSablonu">
+  <div class="izgara uc hayvan-alanlari">
+    <label>Tür<select name="tur"></select></label>
+    <label>Ad<input name="ad" required maxlength="50"></label>
+    <label>Cins<select name="cins" required></select></label>
+    <div class="yas-alani">
+      <label>Yaş (yıl)<input name="yas" type="number" min="0" max="100" value="1" required></label>
+      <label>ve ay<input name="yasAy" type="number" min="0" max="11" value="0"></label>
+    </div>
+    <label>Cinsiyet<select name="cinsiyet"><option value="ERKEK">Erkek</option><option value="DISI">Dişi</option></select></label>
+    <label>Kilo (kg)<input name="kilo" type="number" min="0.01" max="200" step="0.01" value="1" required></label>
+    <label>Günlük ilgi ihtiyacı (saat)<input name="gunlukIlgiSaati" type="number" min="0" max="24" value="1" required></label>
+    <label>Çocuklarla uyumu (1-10)<input name="cocukUyumu" type="number" min="1" max="10" value="5" required></label>
+    <label class="tur-ozel" data-tur="KOPEK">Boyut<select name="boyut"><option value="KUCUK">Küçük</option><option value="NORMAL" selected>Normal</option><option value="BUYUK">Büyük</option></select></label>
+    <label class="tur-ozel" data-tur="KAPLUMBAGA">Kaplumbağa türü<select name="kaplumbagaTuru"><option value="KARA">Kara</option><option value="SU">Su</option></select></label>
+    <label class="tur-ozel secenek" data-tur="HAMSTER"><input type="checkbox" name="elleTutulmayaAlismis"> Elle tutulmaya alışmış</label>
+    <label class="secenek kisir-secenek"><input type="checkbox" name="kisirlastirildi"> Kısırlaştırılmış</label>
+    <label class="genis">Sağlık durumu<input name="saglikDurumu" maxlength="100" placeholder="Örneğin sağlıklı, alerjisi var"></label>
+  </div>
+</template>
+
+<!-- Personel hayvan formu (pencerede kullanılır) -->
+<template id="hayvanFormSablonu">
+  <form class="hayvan-formu" novalidate>
+    <input type="hidden" name="id" value="0">
+    <p class="cip-bilgi" hidden></p>
+    <div data-hayvan-alanlari></div>
+    <div class="izgara uc">
+      <label>Geliş tarihi<input name="gelisTarihi" type="date"></label>
+      <label class="iki-sutun">Barınma yeri<select name="barinmaYeriId"></select></label>
+    </div>
+    <p class="yer-bilgi soluk"></p>
+  </form>
+</template>
+
+<script src="uygulama.js"></script>
+</body>
+</html>
